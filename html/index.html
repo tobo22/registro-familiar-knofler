@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cuenta familiar</title>
+</head>
+<body>
+
+    <h1>Registro familiar de gastos</h1>
+
+    <h2>Iniciar sesión</h2>
+
+    <form id="form-login">
+        <label>Nombre de familia:</label>
+        <input type="text" id="nombre-familia-login" required>
+        <br>
+
+        <label>Contraseña:</label>
+        <input type="password" id="contrasena-login" required>
+        <br>
+
+        <button type="submit">Iniciar sesión</button>
+    </form>
+
+    <p id="mensaje-login"></p>
+
+    <hr>
+
+    <h2>Crear cuenta familiar</h2>
+
+    <form id="form-registro">
+        <label>Nombre de familia:</label>
+        <input type="text" id="nombre-familia-registro" required>
+        <br>
+
+        <label>Contraseña:</label>
+        <input type="password" id="contrasena-registro" required minlength="4">
+        <br>
+
+        <label>Confirmar contraseña:</label>
+        <input type="password" id="confirmar-contrasena" required>
+        <br>
+
+        <button type="submit">Crear cuenta</button>
+    </form>
+
+    <p id="mensaje-registro"></p>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

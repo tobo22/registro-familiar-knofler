@@ -1,7 +1,7 @@
 const CACHE = 'control-gastos-v1';
 const ARCHIVOS = [
   './',
-  './html/index.html',
+  './index.html',
   './html/listado.html',
   './html/formulario.html',
   './html/configuracion.html',

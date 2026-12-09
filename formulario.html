@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="manifest" href="../js/manifest.json">
+  <title>Formulario - Registro familiar</title>
+</head>
+<body>
+  <h1>Registro familiar de movimientos</h1>
+  <nav>
+    <a href="listado.html">Volver al listado</a>
+  </nav>
+
+  <h2 id="titulo-formulario">Registrar movimiento</h2>
+  <form id="form-gasto">
+    <input id="gasto-id" type="hidden">
+
+    <label for="tipo">Tipo:</label>
+    <select id="tipo" required>
+      <option value="gasto">Gasto</option>
+      <option value="ingreso">Ingreso</option>
+    </select>
+    <br>
+
+    <label for="fecha">Fecha:</label>
+    <input id="fecha" type="date" required>
+    <br>
+
+    <label for="miembro">Familiar:</label>
+    <input id="miembro" type="text" list="opciones-familiares" required>
+    <datalist id="opciones-familiares"></datalist>
+    <br>
+
+    <label for="categoria">Categoría:</label>
+    <input id="categoria" type="text" list="opciones-categorias" required>
+    <datalist id="opciones-categorias"></datalist>
+    <br>
+
+    <label for="monto">Monto:</label>
+    <input id="monto" type="number" min="0.01" step="0.01" required>
+    <br>
+
+    <label for="observaciones">Observaciones:</label>
+    <textarea id="observaciones" rows="3"></textarea>
+    <br>
+
+    <button type="submit">Guardar movimiento</button>
+    <button id="btn-cancelar-form" type="button">Cancelar</button>
+  </form>
+  <p id="mensaje-formulario"></p>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('../js/sw.js');
+}
+</script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 const CLAVES = {
     configuracion: "configuracion",
     familiares: "registroFamiliar_familiares",
-    gastos: "registroFamiliar_gastos"
+    gastos: "registroFamiliar_gastos" // se mantienen movimientos (ingresos + gastos)
 };
 
 const $ = id => document.getElementById(id);
@@ -20,6 +20,12 @@ function nuevoId() {
 let configuracion = cargar(CLAVES.configuracion, null);
 let familiares = cargar(CLAVES.familiares, []);
 let gastos = cargar(CLAVES.gastos, []);
+
+// Migración: los registros antiguos sin tipo se consideran gastos
+gastos = gastos.map(g => ({
+    ...g,
+    tipo: g.tipo === "ingreso" ? "ingreso" : "gasto"
+}));
 
 
 if (familiares.length === 0 && configuracion && Array.isArray(configuracion.integrantes)) {
@@ -149,7 +155,7 @@ if ($("formulario")) {
 }
 
 
-// la tabla de gastos
+// la tabla de movimientos (ingresos + gastos)
 if ($("tabla-gastos")) {
 
     function obtenerNombres() {
@@ -166,6 +172,7 @@ if ($("tabla-gastos")) {
     function actualizarFiltros() {
         const familiarAnterior = $("filtro-familiar").value;
         const categoriaAnterior = $("filtro-categoria").value;
+        const tipoAnterior = $("filtro-tipo") ? $("filtro-tipo").value : "";
 
         $("filtro-familiar").innerHTML =
             '<option value="">Todos</option>' +
@@ -181,12 +188,14 @@ if ($("tabla-gastos")) {
 
         $("filtro-familiar").value = familiarAnterior;
         $("filtro-categoria").value = categoriaAnterior;
+        if ($("filtro-tipo")) $("filtro-tipo").value = tipoAnterior;
     }
 
     function gastosFiltrados() {
         const busqueda = $("busqueda").value.toLowerCase();
         const familiar = $("filtro-familiar").value;
         const categoria = $("filtro-categoria").value;
+        const tipo = $("filtro-tipo") ? $("filtro-tipo").value : "";
 
         return gastos.filter(g => {
             const coincide =
@@ -196,16 +205,21 @@ if ($("tabla-gastos")) {
 
             return coincide &&
                 (!familiar || g.miembro === familiar) &&
-                (!categoria || g.categoria === categoria);
+                (!categoria || g.categoria === categoria) &&
+                (!tipo || g.tipo === tipo);
         });
     }
 
     function mostrarGastos() {
         const lista = gastosFiltrados();
 
-        $("tabla-gastos").innerHTML = lista.map(g => `
+        $("tabla-gastos").innerHTML = lista.map(g => {
+            const tipoTexto = g.tipo === "ingreso" ? "Ingreso" : "Gasto";
+            const claseTipo = g.tipo === "ingreso" ? "ingreso" : "gasto";
+            return `
             <tr>
                 <td>${escapar(g.fecha)}</td>
+                <td class="${claseTipo}">${tipoTexto}</td>
                 <td>${escapar(g.miembro)}</td>
                 <td>${escapar(g.categoria)}</td>
                 <td>${Number(g.monto).toFixed(2)}</td>
@@ -218,10 +232,11 @@ if ($("tabla-gastos")) {
                     </button>
                 </td>
             </tr>
-        `).join("");
+        `;
+        }).join("");
 
         $("sin-gastos").textContent =
-            lista.length ? "" : "No hay gastos registrados.";
+            lista.length ? "" : "No hay movimientos registrados.";
 
         document.querySelectorAll("[data-editar]").forEach(b => {
             b.addEventListener("click", () => {
@@ -232,7 +247,7 @@ if ($("tabla-gastos")) {
 
         document.querySelectorAll("[data-eliminar]").forEach(b => {
             b.addEventListener("click", () => {
-                if (!confirm("¿Eliminar este gasto?")) return;
+                if (!confirm("¿Eliminar este movimiento?")) return;
 
                 gastos = gastos.filter(g => g.id !== b.dataset.eliminar);
 
@@ -241,12 +256,20 @@ if ($("tabla-gastos")) {
             });
         });
 
-        const total = lista.reduce(
-            (suma, g) => suma + Number(g.monto), 0
-        );
+        // Totales (sobre la lista filtrada)
+        let totalIngresos = 0;
+        let totalGastos = 0;
+
+        lista.forEach(g => {
+            const monto = Number(g.monto);
+            if (g.tipo === "ingreso") totalIngresos += monto;
+            else totalGastos += monto;
+        });
+
+        const balance = totalIngresos - totalGastos;
 
         $("estadisticas").textContent =
-            `Cantidad: ${lista.length} | Total: $${total.toFixed(2)}`;
+            `Cantidad: ${lista.length} | Ingresos: $${totalIngresos.toFixed(2)} | Gastos: $${totalGastos.toFixed(2)} | Balance: $${balance.toFixed(2)}`;
     }
 
     function mostrarFamiliares() {
@@ -263,7 +286,7 @@ if ($("tabla-gastos")) {
                 </button>
 
                 <button data-ver-familiar="${escapar(f.nombre)}">
-                    Ver gastos
+                    Ver movimientos
                 </button>
             </li>
         `).join("");
@@ -308,7 +331,7 @@ if ($("tabla-gastos")) {
                     f => f.id === b.dataset.eliminarFamiliar
                 );
 
-                if (!confirm("¿Eliminar familiar? Sus gastos se conservarán."))
+                if (!confirm("¿Eliminar familiar? Sus movimientos se conservarán."))
                     return;
 
                 familiares = familiares.filter(
@@ -324,6 +347,7 @@ if ($("tabla-gastos")) {
             b.addEventListener("click", () => {
                 $("filtro-familiar").value = b.dataset.verFamiliar;
                 $("busqueda").value = "";
+                if ($("filtro-tipo")) $("filtro-tipo").value = "";
                 mostrarGastos();
             });
         });
@@ -365,10 +389,15 @@ if ($("tabla-gastos")) {
         $(id).addEventListener("change", mostrarGastos);
     });
 
+    if ($("filtro-tipo")) {
+        $("filtro-tipo").addEventListener("change", mostrarGastos);
+    }
+
     $("btn-limpiar-filtros").addEventListener("click", () => {
         $("busqueda").value = "";
         $("filtro-familiar").value = "";
         $("filtro-categoria").value = "";
+        if ($("filtro-tipo")) $("filtro-tipo").value = "";
 
         actualizarInterfaz();
     });
@@ -379,9 +408,14 @@ if ($("tabla-gastos")) {
 
     $("btn-exportar").addEventListener("click", () => {
         const filas = [
-            ["Fecha", "Familiar", "Categoría", "Monto"],
+            ["Fecha", "Tipo", "Familiar", "Categoría", "Monto", "Observaciones"],
             ...gastosFiltrados().map(g => [
-                g.fecha, g.miembro, g.categoria, g.monto
+                g.fecha,
+                g.tipo === "ingreso" ? "Ingreso" : "Gasto",
+                g.miembro,
+                g.categoria,
+                g.monto,
+                g.observaciones || ""
             ])
         ];
 
@@ -397,7 +431,7 @@ if ($("tabla-gastos")) {
         const a = document.createElement("a");
 
         a.href = url;
-        a.download = "gastos_familiares.csv";
+        a.download = "movimientos_familiares.csv";
         a.click();
 
         URL.revokeObjectURL(url);
@@ -407,7 +441,7 @@ if ($("tabla-gastos")) {
 }
 
 
-// este es el formulario para agregar o modificar gastos
+// este es el formulario para agregar o modificar movimientos
 if ($("form-gasto")) {
 
     const parametros = new URLSearchParams(location.search);
@@ -427,9 +461,10 @@ if ($("form-gasto")) {
     ).join("");
 
     if (gastoEditar) {
-        $("titulo-formulario").textContent = "Modificar gasto";
+        $("titulo-formulario").textContent = "Modificar movimiento";
 
         $("gasto-id").value = gastoEditar.id;
+        $("tipo").value = gastoEditar.tipo || "gasto";
         $("fecha").value = gastoEditar.fecha;
         $("miembro").value = gastoEditar.miembro;
         $("categoria").value = gastoEditar.categoria;
@@ -437,11 +472,13 @@ if ($("form-gasto")) {
         $("observaciones").value = gastoEditar.observaciones || "";
     } else {
         $("fecha").value = new Date().toISOString().slice(0, 10);
+        $("tipo").value = "gasto";
     }
 
     $("form-gasto").addEventListener("submit", e => {
         e.preventDefault();
 
+        const tipo = $("tipo").value;
         const fecha = $("fecha").value;
         const miembro = $("miembro").value.trim();
         const categoria = $("categoria").value.trim();
@@ -450,7 +487,8 @@ if ($("form-gasto")) {
         const id = $("gasto-id").value;
 
         if (!fecha || !miembro || !categoria ||
-            !Number.isFinite(monto) || monto <= 0) {
+            !Number.isFinite(monto) || monto <= 0 ||
+            (tipo !== "ingreso" && tipo !== "gasto")) {
             $("mensaje-formulario").textContent =
                 "Completá todos los campos correctamente.";
             return;
@@ -467,6 +505,7 @@ if ($("form-gasto")) {
 
         const gasto = {
             id: id || nuevoId(),
+            tipo,
             fecha,
             miembro,
             categoria,

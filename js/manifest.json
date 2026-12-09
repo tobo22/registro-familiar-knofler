@@ -3,7 +3,7 @@
   "short_name": "Mis Gastos",
   "description": "Aplicación para registrar y organizar los ingresos y gastos familiares.",
   "start_url": "../index.html",
-  "scope": "./",
+  "scope": "../",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#1F4E79",

@@ -1,14 +1,14 @@
 const CACHE = 'control-gastos-v1';
 const ARCHIVOS = [
-  './',
-  './index.html',
-  './html/listado.html',
-  './html/formulario.html',
-  './html/configuracion.html',
-  './js/app.js',
+  '../',
+  '../index.html',
+  '../html/listado.html',
+  '../html/formulario.html',
+  '../html/configuracion.html',
+  './app.js',
   './manifest.json',
-  './iconos/icon-192.png',
-  './iconos/icon-512.png'
+  '../iconos/icon-192.png',
+  '../iconos/icon-512.png'
 ];
 
 self.addEventListener('install', event => {
@@ -33,7 +33,7 @@ self.addEventListener('fetch', event => {
   event.respondWith(
     caches.match(event.request).then(cached => {
       if (cached) return cached;
-      return fetch(event.request).catch(() => caches.match('./index.html'));
+      return fetch(event.request).catch(() => caches.match('../index.html'));
     })
   );
 });

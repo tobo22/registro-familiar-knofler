@@ -148,7 +148,7 @@ if ($("formulario")) {
 
         localStorage.setItem(CLAVES.configuracion, JSON.stringify(configuracion));
         guardarDatos();
-        window.location.href = "html/listado.html";
+        window.location.href = "listado.html";
     });
 
     actualizarListaConfiguracion();

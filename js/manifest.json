@@ -2,7 +2,7 @@
   "name": "Control de Gastos Familiares",
   "short_name": "Mis Gastos",
   "description": "Aplicación para registrar y organizar los ingresos y gastos familiares.",
-  "start_url": "./index.html",
+  "start_url": "../html/index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",

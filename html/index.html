@@ -1,53 +1,102 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Cuenta familiar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f5ef">
+
+    <title>Configurar familia | Control Familiar</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="configuracion.css">
 </head>
+
 <body>
 
-    <h1>Registro familiar de gastos</h1>
+    <main class="contenedor">
 
-    <h2>Iniciar sesión</h2>
+        <header class="encabezado">
+            <div class="logo">⌂</div>
+            <div>
+                <div class="nombre-app">Control Familiar</div>
+                <div class="subtitulo-app">Organizá tus finanzas</div>
+            </div>
+        </header>
 
-    <form id="form-login">
-        <label>Nombre de familia:</label>
-        <input type="text" id="nombre-familia-login" required>
-        <br>
+        <div class="progreso">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
 
-        <label>Contraseña:</label>
-        <input type="password" id="contrasena-login" required>
-        <br>
+        <section class="contenido">
 
-        <button type="submit">Iniciar sesión</button>
-    </form>
+            <p class="etiqueta">Configuración inicial · 01</p>
 
-    <p id="mensaje-login"></p>
+            <h1>¡Empecemos con tu familia!</h1>
 
-    <hr>
+            <p class="descripcion">
+                Primero necesitamos conocer un poco sobre tu hogar.
+                Completá estos datos para comenzar a organizar
+                los gastos de todos.
+            </p>
 
-    <h2>Crear cuenta familiar</h2>
+            <form id="formulario">
 
-    <form id="form-registro">
-        <label>Nombre de familia:</label>
-        <input type="text" id="nombre-familia-registro" required>
-        <br>
+                <div class="grupo">
+                    <label for="familia">¿Cómo se llama tu familia?</label>
 
-        <label>Contraseña:</label>
-        <input type="password" id="contrasena-registro" required minlength="4">
-        <br>
+                    <input
+                        type="text"
+                        id="familia"
+                        placeholder="Ej. Familia García"
+                        maxlength="40"
+                        required
+                    >
 
-        <label>Confirmar contraseña:</label>
-        <input type="password" id="confirmar-contrasena" required>
-        <br>
+                    <p class="ayuda">
+                        Podés usar un apellido o el nombre que prefieras.
+                    </p>
+                </div>
 
-        <button type="submit">Crear cuenta</button>
-    </form>
+                <hr class="separador">
 
-    <p id="mensaje-registro"></p>
+                <div class="titulo-integrantes">
+                    <h2>Integrantes</h2>
+                    <span class="contador" id="contador">0 personas</span>
+                </div>
 
-    <script src="js/app.js"></script>
+                <p class="texto-integrantes">
+                    Agregá a las personas que van a participar
+                    en el control de gastos.
+                </p>
+
+                <div class="lista" id="lista"></div>
+
+                <button type="button" class="agregar" id="agregar">
+                    + Agregar integrante
+                </button>
+
+                <p class="error" id="error"></p>
+
+                <button type="submit" class="boton">
+                    Guardar y continuar →
+                </button>
+
+            </form>
+
+        </section>
+
+        <p class="pie">
+            Tus datos se guardan en este dispositivo.
+        </p>
+
+    </main>
+<script src="js/app.js"></script>
 
 </body>
 </html>

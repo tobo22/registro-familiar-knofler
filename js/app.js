@@ -1,171 +1,37 @@
+// CLAVES DE ALMACENAMIENTO PARA UNA SOLA FAMILIA
 const CLAVES = {
-    cuentas: "registroFamiliar_cuentas",
-    sesion: "registroFamiliar_sesion"
+    configuracion: "configuracion",
+    familiares: "registroFamiliar_familiares",
+    gastos: "registroFamiliar_gastos"
 };
 
 const $ = id => document.getElementById(id);
 
 function cargar(clave, inicial = []) {
-    return JSON.parse(localStorage.getItem(clave)) || inicial;
-}
-
-function guardarCuentas(cuentas) {
-    localStorage.setItem(CLAVES.cuentas, JSON.stringify(cuentas));
+    const datos = localStorage.getItem(clave);
+    return datos ? JSON.parse(datos) : inicial;
 }
 
 function nuevoId() {
     return Date.now().toString() + Math.random().toString(16).slice(2);
 }
 
-let sesion = cargar(CLAVES.sesion, null);
 
-let claveDatos = sesion
-    ? "registroFamiliar_" + sesion.id
-    : null;
+let configuracion = cargar(CLAVES.configuracion, null);
+let familiares = cargar(CLAVES.familiares, []);
+let gastos = cargar(CLAVES.gastos, []);
 
-let gastos = claveDatos
-    ? cargar(claveDatos + "_gastos")
-    : [];
 
-let familiares = claveDatos
-    ? cargar(claveDatos + "_familiares")
-    : [];
+if (familiares.length === 0 && configuracion && Array.isArray(configuracion.integrantes)) {
+    familiares = configuracion.integrantes.map((integrante, indice) => ({
+        id: nuevoId() + indice,
+        nombre: typeof integrante === "string" ? integrante : integrante.nombre
+    }));
+}
 
 function guardarDatos() {
-    if (!claveDatos) return;
-
-    localStorage.setItem(
-        claveDatos + "_gastos",
-        JSON.stringify(gastos)
-    );
-
-    localStorage.setItem(
-        claveDatos + "_familiares",
-        JSON.stringify(familiares)
-    );
-}
-
-//login/
-if ($("form-login")) {
-
-    if (sesion) {
-        location.href = "html/listado.html";
-    }
-
-    $("form-login").addEventListener("submit", function(e) {
-        e.preventDefault();
-
-        const nombre = $("nombre-familia-login").value.trim();
-        const contrasena = $("contrasena-login").value;
-
-        const cuentas = cargar(CLAVES.cuentas);
-
-        const cuenta = cuentas.find(c =>
-            c.nombre.toLowerCase() === nombre.toLowerCase() &&
-            c.contrasena === contrasena
-        );
-
-        if (!cuenta) {
-            $("mensaje-login").textContent =
-                "Nombre de familia o contraseña incorrectos.";
-            return;
-        }
-
-        localStorage.setItem(
-            CLAVES.sesion,
-            JSON.stringify({
-                id: cuenta.id,
-                nombre: cuenta.nombre
-            })
-        );
-
-        location.href = "html/listado.html";
-    });
-}
-
-//registro//
-if ($("form-registro")) {
-
-    $("form-registro").addEventListener("submit", function(e) {
-        e.preventDefault();
-
-        const nombre = $("nombre-familia-registro").value.trim();
-        const contrasena = $("contrasena-registro").value;
-        const confirmar = $("confirmar-contrasena").value;
-
-        let cuentas = cargar(CLAVES.cuentas);
-
-        if (!nombre) {
-            $("mensaje-registro").textContent =
-                "Ingresá un nombre de familia.";
-            return;
-        }
-
-        if (contrasena.length < 4) {
-            $("mensaje-registro").textContent =
-                "La contraseña debe tener al menos 4 caracteres.";
-            return;
-        }
-
-        if (contrasena !== confirmar) {
-            $("mensaje-registro").textContent =
-                "Las contraseñas no coinciden.";
-            return;
-        }
-
-        const existe = cuentas.some(c =>
-            c.nombre.toLowerCase() === nombre.toLowerCase()
-        );
-
-        if (existe) {
-            $("mensaje-registro").textContent =
-                "Ya existe una familia con ese nombre.";
-            return;
-        }
-
-        const nuevaCuenta = {
-            id: nuevoId(),
-            nombre: nombre,
-            contrasena: contrasena
-        };
-
-        cuentas.push(nuevaCuenta);
-
-        guardarCuentas(cuentas);
-
-        localStorage.setItem(
-            CLAVES.sesion,
-            JSON.stringify({
-                id: nuevaCuenta.id,
-                nombre: nuevaCuenta.nombre
-            })
-        );
-
-        location.href = "html/listado.html";
-    });
-}
-
-//verificar sesssion//
-function exigirSesion() {
-    if (!sesion || !sesion.id) {
-        location.href = "html/index.html";
-        return false;
-    }
-
-    return true;
-}
-
-//cerrar//
-function cerrarSesion() {
-    localStorage.removeItem(CLAVES.sesion);
-    location.href = "html/index.html";
-}
-
-if ($("btn-cerrar-sesion")) {
-    $("btn-cerrar-sesion").addEventListener(
-        "click",
-        cerrarSesion
-    );
+    localStorage.setItem(CLAVES.familiares, JSON.stringify(familiares));
+    localStorage.setItem(CLAVES.gastos, JSON.stringify(gastos));
 }
 
 function escapar(valor) {
@@ -179,11 +45,112 @@ function escapar(valor) {
 }
 
 
-//tabla//
+// configuracion inicial de la familia
+if ($("formulario")) {
+    const listaIntegrantes = $("lista");
+    const botonAgregarIntegrante = $("agregar");
+    const contadorIntegrantes = $("contador");
+    const mensajeError = $("error");
 
+    if (configuracion && configuracion.familia) {
+        $("familia").value = configuracion.familia;
+    }
+
+    function actualizarListaConfiguracion() {
+        listaIntegrantes.innerHTML = "";
+
+        familiares.forEach((familiar, indice) => {
+            const elemento = document.createElement("div");
+            elemento.className = "integrante";
+
+            const avatar = document.createElement("div");
+            avatar.className = "avatar";
+            avatar.textContent = familiar.nombre.charAt(0).toUpperCase();
+
+            const texto = document.createElement("span");
+            texto.className = "nombre-integrante";
+            texto.textContent = familiar.nombre;
+
+            const eliminar = document.createElement("button");
+            eliminar.type = "button";
+            eliminar.className = "eliminar";
+            eliminar.textContent = "×";
+            eliminar.setAttribute("aria-label", "Eliminar " + familiar.nombre);
+
+            eliminar.addEventListener("click", () => {
+                familiares.splice(indice, 1);
+                actualizarListaConfiguracion();
+            });
+
+            elemento.append(avatar, texto, eliminar);
+            listaIntegrantes.appendChild(elemento);
+        });
+
+        contadorIntegrantes.textContent = familiares.length +
+            (familiares.length === 1 ? " persona" : " personas");
+    }
+
+    botonAgregarIntegrante.addEventListener("click", () => {
+        const nombre = prompt("Ingresá el nombre del integrante:");
+        if (nombre === null) return;
+
+        const nombreLimpio = nombre.trim();
+
+        if (nombreLimpio === "") {
+            alert("Ingresá un nombre válido.");
+            return;
+        }
+
+        const existe = familiares.some(f =>
+            f.nombre.toLowerCase() === nombreLimpio.toLowerCase()
+        );
+
+        if (existe) {
+            alert("Ese integrante ya está agregado.");
+            return;
+        }
+
+        familiares.push({ id: nuevoId(), nombre: nombreLimpio });
+        actualizarListaConfiguracion();
+        mensajeError.style.display = "none";
+    });
+
+    $("formulario").addEventListener("submit", evento => {
+        evento.preventDefault();
+
+        const nombreFamilia = $("familia").value.trim();
+
+        if (!nombreFamilia) {
+            mensajeError.textContent = "Ingresá el nombre de tu familia.";
+            mensajeError.style.display = "block";
+            return;
+        }
+
+        if (familiares.length === 0) {
+            mensajeError.textContent = "Agregá al menos un integrante para continuar.";
+            mensajeError.style.display = "block";
+            return;
+        }
+
+        configuracion = {
+            familia: nombreFamilia,
+            integrantes: familiares.map(f => f.nombre),
+            fechaCreacion: configuracion && configuracion.fechaCreacion
+                ? configuracion.fechaCreacion
+                : new Date().toISOString()
+        };
+
+        localStorage.setItem(CLAVES.configuracion, JSON.stringify(configuracion));
+        guardarDatos();
+        window.location.href = "inicio.html";
+    });
+
+    actualizarListaConfiguracion();
+}
+
+
+// la tabla de gastos
 if ($("tabla-gastos")) {
-
-    if (!exigirSesion()) throw new Error("Sesión no iniciada");
 
     function obtenerNombres() {
         return [...new Set([
@@ -407,7 +374,7 @@ if ($("tabla-gastos")) {
     });
 
     $("btn-nuevo-gasto").addEventListener("click", () => {
-        location.href = "html/formulario.html";
+        location.href = "formulario.html";
     });
 
     $("btn-exportar").addEventListener("click", () => {
@@ -438,11 +405,10 @@ if ($("tabla-gastos")) {
 
     actualizarInterfaz();
 }
-//guardar datos//
 
+
+// este es el formulario para agregar o modificar gastos
 if ($("form-gasto")) {
-
-    if (!exigirSesion()) throw new Error("Sesión no iniciada");
 
     const parametros = new URLSearchParams(location.search);
     const idEditar = parametros.get("id");
@@ -517,14 +483,16 @@ if ($("form-gasto")) {
 
         guardarDatos();
 
-        location.href = "html/listado.html";
+        location.href = "listado.html";
     });
 
     $("btn-cancelar-form").addEventListener("click", () => {
-        location.href = "html/listado.html";
+        location.href = "listado.html";
     });
 }
 
+
+// funciones auxiliares del formulario
 function obtenerNombresParaFormulario() {
     return [...new Set([
         ...familiares.map(f => f.nombre),

@@ -1,13 +1,14 @@
 const CACHE = 'control-gastos-v1';
 const ARCHIVOS = [
   './',
-  './index.html',
-  './listado.html',
-  './formulario.html',
-  './app.js',
+  './html/index.html',
+  './html/listado.html',
+  './html/formulario.html',
+  './html/configuracion.html',
+  './js/app.js',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './iconos/icon-192.png',
+  './iconos/icon-512.png'
 ];
 
 self.addEventListener('install', event => {

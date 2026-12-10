@@ -1,70 +1,94 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-      <link rel="manifest" href="../js/manifest.json">
-  <title>Listado - Registro familiar</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balance y Movimientos | Control Familiar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/configuracion.css">
+    <link rel="manifest" href="../js/manifest.json">
 </head>
 <body>
-  <h1>Registro familiar de movimientos</h1>
+    <main class="contenedor">
+        <header class="encabezado">
+            <div class="logo">CF</div>
+            <div>
+                <div class="nombre-app">Control Familiar</div>
+                <div class="subtitulo-app" id="nombre-familia-titulo">Cargando...</div>
+            </div>
+        </header>
 
-  <nav>
-    <a href="listado.html">Listado</a> |
-    <a href="formulario.html">Registrar movimiento</a>
-  </nav>
+        <div class="progreso">
+            <span class="activo"></span>
+            <span class="activo"></span>
+            <span class="activo"></span>
+        </div>
 
-  <h2>Listado de movimientos</h2>
-  <button id="btn-nuevo-gasto" type="button">Nuevo movimiento</button>
+        <section class="contenido">
+            <div class="cabecera-seccion">
+                <div>
+                    <p class="etiqueta">Tablero Principal · Paso 3</p>
+                    <h1>Resumen Financiero</h1>
+                </div>
+                <a href="configuracion.html" class="enlace-config">Configuración</a>
+            </div>
 
-  <h3>Buscar y filtrar</h3>
-  <label for="busqueda">Buscar:</label>
-  <input id="busqueda" type="search" placeholder="Familiar o categoría">
-  <label for="filtro-familiar">Familiar:</label>
-  <select id="filtro-familiar"><option value="">Todos</option></select>
-  <label for="filtro-categoria">Categoría:</label>
-  <select id="filtro-categoria"><option value="">Todas</option></select>
-  <label for="filtro-tipo">Tipo:</label>
-  <select id="filtro-tipo">
-    <option value="">Todos</option>
-    <option value="ingreso">Ingresos</option>
-    <option value="gasto">Gastos</option>
-  </select>
-  <button id="btn-limpiar-filtros" type="button">Limpiar filtros</button>
+            <!-- Tarjetas de resumen -->
+            <div class="tarjetas-resumen">
+                <div class="tarjeta ingreso">
+                    <span class="tarjeta-titulo">Ingresos Totales</span>
+                    <span class="tarjeta-monto" id="total-ingresos">$0,00</span>
+                </div>
+                <div class="tarjeta gasto">
+                    <span class="tarjeta-titulo">Gastos Totales</span>
+                    <span class="tarjeta-monto" id="total-gastos">$0,00</span>
+                </div>
+                <div class="tarjeta balance">
+                    <span class="tarjeta-titulo">Balance Disponible</span>
+                    <span class="tarjeta-monto" id="balance-total">$0,00</span>
+                </div>
+            </div>
 
-  <h3>Resumen</h3>
-  <p id="estadisticas"></p>
+            <div class="acciones-listado">
+                <a href="formulario.html" class="boton">+ Cargar Movimiento</a>
+            </div>
 
-  <h3>Movimientos registrados</h3>
-  <table border="1">
-    <thead>
-      <tr>
-        <th>Fecha</th>
-        <th>Tipo</th>
-        <th>Familiar</th>
-        <th>Categoría</th>
-        <th>Monto</th>
-        <th>Acciones</th>
-      </tr>
-    </thead>
-    <tbody id="tabla-gastos"></tbody>
-  </table>
-  <p id="sin-gastos"></p>
-  <button id="btn-exportar" type="button">Exportar movimientos a CSV</button>
+            <div class="seccion-tabla">
+                <h2>Historial de Movimientos</h2>
+                <div class="tabla-scroll">
+                    <table class="tabla">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Detalle / Categoría</th>
+                                <th>Persona</th>
+                                <th>Monto</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-gastos">
+                            <!-- Se puebla dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
 
-  <hr>
-  <h2>Administrar familiares</h2>
-  <form id="form-familiar">
-    <label for="nombre-familiar">Nombre del familiar:</label>
-    <input id="nombre-familiar" type="text" required>
-    <button type="submit">Agregar familiar</button>
-  </form>
-  <ul id="lista-familiares"></ul>
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('../js/sw.js');
-}
-</script>
-  <script src="../js/app.js"></script>
+            <div class="acciones-flujo" style="margin-top: 24px;">
+                <a href="../index.html" class="boton-secundario">Inicio</a>
+            </div>
+        </section>
+
+        <p class="pie">
+            Tus datos se guardan en este dispositivo.
+        </p>
+    </main>
+
+    <script src="../js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('../js/sw.js');
+        }
+    </script>
 </body>
 </html>

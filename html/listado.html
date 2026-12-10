@@ -3,81 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Balance y Movimientos | Control Familiar</title>
+    <title>Resumen de Balance | Control Familiar</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/configuracion.css">
     <link rel="manifest" href="../js/manifest.json">
 </head>
 <body>
-    <main class="contenedor">
+    <main class="contenedor amplio">
         <header class="encabezado">
             <div class="logo">CF</div>
             <div>
-                <div class="nombre-app">Control Familiar</div>
-                <div class="subtitulo-app" id="nombre-familia-titulo">Cargando...</div>
+                <div class="nombre-app" id="nombre-familia-titulo">Control Familiar</div>
+                <div class="subtitulo-app">Resumen de Movimientos</div>
             </div>
         </header>
 
-        <div class="progreso">
-            <span class="activo"></span>
-            <span class="activo"></span>
-            <span class="activo"></span>
-        </div>
-
-        <section class="contenido">
-            <div class="cabecera-seccion">
-                <div>
-                    <p class="etiqueta">Tablero Principal · Paso 3</p>
-                    <h1>Resumen Financiero</h1>
-                </div>
-                <a href="configuracion.html" class="enlace-config">Configuración</a>
+        <section class="tarjetas-resumen">
+            <div class="tarjeta verde">
+                <span class="etiqueta-tarjeta">Ingresos Totales</span>
+                <span class="monto-tarjeta" id="total-ingresos">$0,00</span>
             </div>
-
-            <!-- Tarjetas de resumen -->
-            <div class="tarjetas-resumen">
-                <div class="tarjeta ingreso">
-                    <span class="tarjeta-titulo">Ingresos Totales</span>
-                    <span class="tarjeta-monto" id="total-ingresos">$0,00</span>
-                </div>
-                <div class="tarjeta gasto">
-                    <span class="tarjeta-titulo">Gastos Totales</span>
-                    <span class="tarjeta-monto" id="total-gastos">$0,00</span>
-                </div>
-                <div class="tarjeta balance">
-                    <span class="tarjeta-titulo">Balance Disponible</span>
-                    <span class="tarjeta-monto" id="balance-total">$0,00</span>
-                </div>
+            <div class="tarjeta roja">
+                <span class="etiqueta-tarjeta">Gastos Totales</span>
+                <span class="monto-tarjeta" id="total-gastos">$0,00</span>
             </div>
-
-            <div class="acciones-listado">
-                <a href="formulario.html" class="boton">+ Cargar Movimiento</a>
-            </div>
-
-            <div class="seccion-tabla">
-                <h2>Historial de Movimientos</h2>
-                <div class="tabla-scroll">
-                    <table class="tabla">
-                        <thead>
-                            <tr>
-                                <th>Fecha</th>
-                                <th>Detalle / Categoría</th>
-                                <th>Persona</th>
-                                <th>Monto</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tabla-gastos">
-                            <!-- Se puebla dinámicamente -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <div class="acciones-flujo" style="margin-top: 24px;">
-                <a href="../index.html" class="boton-secundario">Inicio</a>
+            <div class="tarjeta azul">
+                <span class="etiqueta-tarjeta">Balance Neto</span>
+                <span class="monto-tarjeta" id="balance-total">$0,00</span>
             </div>
         </section>
+
+        <section class="seccion-acciones">
+            <div class="panel-filtros">
+                <input type="text" id="busqueda" placeholder="Buscar concepto o integrante..." class="input-busqueda">
+                
+                <select id="filtro-familiar" class="select-filtro">
+                    <option value="">Todos los integrantes</option>
+                </select>
+
+                <select id="filtro-categoria" class="select-filtro">
+                    <option value="">Todas las categorías</option>
+                </select>
+
+                <select id="filtro-tipo" class="select-filtro">
+                    <option value="">Todos los tipos</option>
+                    <option value="ingreso">Solo Ingresos</option>
+                    <option value="gasto">Solo Gastos</option>
+                </select>
+
+                <button type="button" id="btn-limpiar-filtros" class="boton-secundario btn-peque">Limpiar Filtros</button>
+            </div>
+
+            <div class="botones-principales">
+                <button type="button" id="btn-exportar" class="boton-secundario">Exportar CSV</button>
+                <a href="formulario.html" class="boton">+ Cargar Movimiento</a>
+            </div>
+        </section>
+
+        <section class="tabla-contenedor">
+            <table class="tabla-movimientos">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Concepto / Categoría</th>
+                        <th>Integrante</th>
+                        <th>Monto</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-gastos">
+                    <!-- Filas dinámicas -->
+                </tbody>
+            </table>
+        </section>
+
+        <div class="acciones-inferiores">
+            <a href="configuracion.html" class="enlace-secundario">Configurar Familia</a>
+            <a href="../index.html" class="enlace-secundario">Inicio</a>
+        </div>
 
         <p class="pie">
             Tus datos se guardan en este dispositivo.

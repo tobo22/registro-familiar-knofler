@@ -1,59 +1,114 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-   <link rel="manifest" href="../js/manifest.json">
-  <title>Formulario - Registro familiar</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar movimiento | Control Familiar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/configuracion.css">
+    <link rel="manifest" href="../js/manifest.json">
 </head>
 <body>
-  <h1>Registro familiar de movimientos</h1>
-  <nav>
-    <a href="listado.html">Volver al listado</a>
-  </nav>
+    <main class="contenedor">
+        <header class="encabezado">
+            <div class="logo">CF</div>
+            <div>
+                <div class="nombre-app">Control Familiar</div>
+                <div class="subtitulo-app">Organizá tus finanzas</div>
+            </div>
+        </header>
 
-  <h2 id="titulo-formulario">Registrar movimiento</h2>
-  <form id="form-gasto">
-    <input id="gasto-id" type="hidden">
+        <div class="progreso">
+            <span class="activo"></span>
+            <span class="activo"></span>
+            <span></span>
+        </div>
 
-    <label for="tipo">Tipo:</label>
-    <select id="tipo" required>
-      <option value="gasto">Gasto</option>
-      <option value="ingreso">Ingreso</option>
-    </select>
-    <br>
+        <section class="contenido">
+            <p class="etiqueta">Nuevo Registro · Paso 2</p>
+            <h1>Registrar movimiento</h1>
+            <p class="descripcion">
+                Ingresá los detalles del gasto o ingreso correspondiente a tu familia.
+            </p>
 
-    <label for="fecha">Fecha:</label>
-    <input id="fecha" type="date" required>
-    <br>
+            <form id="form-movimiento" novalidate>
+                <div class="grupo">
+                    <label for="tipo">Tipo de movimiento *</label>
+                    <select id="tipo" required>
+                        <option value="gasto" selected>Gasto (-)</option>
+                        <option value="ingreso">Ingreso (+)</option>
+                    </select>
+                </div>
 
-    <label for="miembro">Familiar:</label>
-    <input id="miembro" type="text" list="opciones-familiares" required>
-    <datalist id="opciones-familiares"></datalist>
-    <br>
+                <div class="grupo">
+                    <label for="monto">Monto ($) *</label>
+                    <input 
+                        type="number" 
+                        id="monto" 
+                        placeholder="0.00" 
+                        step="0.01" 
+                        min="0.01" 
+                        required
+                    >
+                    <p class="ayuda">Ingresá un número mayor a 0.</p>
+                </div>
 
-    <label for="categoria">Categoría:</label>
-    <input id="categoria" type="text" list="opciones-categorias" required>
-    <datalist id="opciones-categorias"></datalist>
-    <br>
+                <div class="grupo">
+                    <label for="categoria">Categoría *</label>
+                    <select id="categoria" required>
+                        <option value="" disabled selected>Seleccioná una categoría</option>
+                    </select>
+                </div>
 
-    <label for="monto">Monto:</label>
-    <input id="monto" type="number" min="0.01" step="0.01" required>
-    <br>
+                <div class="grupo">
+                    <label for="familiar">Persona asignada *</label>
+                    <select id="familiar" required>
+                        <option value="" disabled selected>Cargando integrantes...</option>
+                    </select>
+                </div>
 
-    <label for="observaciones">Observaciones:</label>
-    <textarea id="observaciones" rows="3"></textarea>
-    <br>
+                <div class="grupo">
+                    <label for="fecha">Fecha *</label>
+                    <input type="date" id="fecha" required>
+                </div>
 
-    <button type="submit">Guardar movimiento</button>
-    <button id="btn-cancelar-form" type="button">Cancelar</button>
-  </form>
-  <p id="mensaje-formulario"></p>
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('../js/sw.js');
-}
-</script>
-  <script src="../js/app.js"></script>
+                <div class="grupo">
+                    <label for="descripcion">Descripción / Detalle *</label>
+                    <input 
+                        type="text" 
+                        id="descripcion" 
+                        placeholder="Ej. Compra semanal de verduras" 
+                        minlength="3" 
+                        maxlength="100" 
+                        required
+                    >
+                    <p class="ayuda">Mínimo 3 caracteres.</p>
+                </div>
+
+                <p class="error" id="error" aria-live="polite"></p>
+                <p class="exito" id="exito" aria-live="polite"></p>
+
+                <div class="acciones-flujo">
+                    <a href="listado.html" class="boton-secundario">Cancelar</a>
+                    <button type="submit" class="boton" id="btn-guardar-movimiento">
+                        Guardar Movimiento
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <p class="pie">
+            Tus datos se guardan en este dispositivo.
+        </p>
+    </main>
+
+    <script src="../js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('../js/sw.js');
+        }
+    </script>
 </body>
 </html>

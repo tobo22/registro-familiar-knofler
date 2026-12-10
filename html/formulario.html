@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+    <title>Registrar movimiento | Control Familiar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/formulario.css">
+    <link rel="manifest" href="../js/manifest.json">
+    <link rel="apple-touch-icon" sizes="180x180" href="../js/icon-192.png">
+</head>
+<body>
+    <main class="contenedor">
+        <header class="encabezado">
+            <div class="logo">CF</div>
+            <div>
+                <div class="nombre-app">Control Familiar</div>
+                <div class="subtitulo-app">Organizá tus finanzas</div>
+            </div>
+        </header>
+
+        <div class="progreso">
+            <span class="activo"></span>
+            <span class="activo"></span>
+            <span></span>
+        </div>
+
+        <section class="contenido">
+            <p class="etiqueta">Nuevo Registro · Paso 2</p>
+            <h1 id="titulo-formulario">Registrar movimiento</h1>
+            <p class="descripcion">
+                Ingresá los detalles del gasto o ingreso correspondiente a tu familia.
+            </p>
+
+            <form id="form-movimiento" novalidate>
+                <div class="grupo">
+                    <label for="tipo">Tipo de movimiento *</label>
+                    <select id="tipo" required>
+                        <option value="gasto" selected>Gasto (-)</option>
+                        <option value="ingreso">Ingreso (+)</option>
+                    </select>
+                </div>
+
+                <div class="grupo">
+                    <label for="monto">Monto ($) *</label>
+                    <input 
+                        type="number" 
+                        id="monto" 
+                        placeholder="0.00" 
+                        step="0.01" 
+                        min="0.01" 
+                        required
+                    >
+                    <p class="ayuda">Ingresá un número mayor a 0.</p>
+                </div>
+
+                <div class="grupo">
+                    <label for="categoria">Categoría *</label>
+                    <select id="categoria" required>
+                        <option value="" disabled selected>Seleccioná una categoría</option>
+                    </select>
+                </div>
+
+                <div class="grupo">
+                    <label for="familiar">Persona asignada *</label>
+                    <select id="familiar" required>
+                        <option value="" disabled selected>Cargando integrantes...</option>
+                    </select>
+                </div>
+
+                <div class="grupo">
+                    <label for="fecha">Fecha *</label>
+                    <input type="date" id="fecha" required>
+                </div>
+
+                <div class="grupo">
+                    <label for="descripcion">Descripción / Detalle *</label>
+                    <input 
+                        type="text" 
+                        id="descripcion" 
+                        placeholder="Ej. Compra semanal de verduras" 
+                        minlength="3" 
+                        maxlength="100" 
+                        required
+                    >
+                    <p class="ayuda">Mínimo 3 caracteres.</p>
+                </div>
+
+                <p class="error" id="error" aria-live="polite"></p>
+                <p class="exito" id="exito" aria-live="polite"></p>
+
+                <div class="acciones-flujo">
+                    <a href="listado.html" class="boton-secundario">Cancelar</a>
+                    <button type="submit" class="boton" id="btn-guardar-movimiento">
+                        Guardar Movimiento
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <p class="pie">
+            Tus datos se guardan en este dispositivo.
+        </p>
+    </main>
+
+    <script src="../js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('../js/sw.js');
+        }
+    </script>
+</body>
+</html>

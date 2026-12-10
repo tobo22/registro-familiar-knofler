@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+    <title>Configurar familia | Control Familiar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/configuracion.css">
+    <link rel="manifest" href="../js/manifest.json">
+    <link rel="apple-touch-icon" sizes="180x180" href="../js/icon-192.png">
+</head>
+<body>
+    <main class="contenedor">
+        <header class="encabezado">
+            <div class="logo">CF</div>
+            <div>
+                <div class="nombre-app">Control Familiar</div>
+                <div class="subtitulo-app">Organizá tus finanzas</div>
+            </div>
+        </header>
+
+        <div class="progreso">
+            <span class="activo"></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <section class="contenido">
+            <p class="etiqueta">Configuración inicial · Paso 1</p>
+            <h1>Empecemos con tu familia</h1>
+            <p class="descripcion">
+                Completá los datos iniciales de tu hogar para comenzar a registrar los gastos de todos.
+            </p>
+
+            <form id="form-configuracion" novalidate>
+                <div class="grupo">
+                    <label for="familia">¿Cómo se llama tu familia? *</label>
+                    <input 
+                        type="text" 
+                        id="familia" 
+                        placeholder="Ej. García" 
+                        minlength="2" 
+                        maxlength="40" 
+                        required
+                    >
+                    <p class="ayuda">Podés usar tu apellido o un nombre corto (ej. García).</p>
+                </div>
+
+                <hr class="separador">
+
+                <div class="titulo-integrantes">
+                    <h2>Integrantes *</h2>
+                    <span class="contador" id="contador">0 personas</span>
+                </div>
+
+                <p class="texto-integrantes">
+                    Agregá a las personas que van a participar en el control de gastos (mínimo 1 integrante).
+                </p>
+
+                <div class="lista" id="lista"></div>
+
+                <div class="grupo-agregar">
+                    <input 
+                        type="text" 
+                        id="nombre-integrante" 
+                        placeholder="Nombre del integrante (ej. Ana)" 
+                        minlength="2" 
+                        maxlength="40"
+                    >
+                    <button type="button" class="agregar" id="agregar">
+                        + Agregar integrante
+                    </button>
+                </div>
+
+                <p class="error" id="error" aria-live="polite"></p>
+                <p class="exito" id="exito" aria-live="polite"></p>
+
+                <div class="acciones-flujo">
+                    <a href="../index.html" class="boton-secundario">Inicio</a>
+                    <button type="submit" class="boton">
+                        Guardar y continuar
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <p class="pie">
+            Tus datos se guardan en este dispositivo.
+        </p>
+    </main>
+
+    <script src="../js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('../js/sw.js');
+        }
+    </script>
+</body>
+</html>

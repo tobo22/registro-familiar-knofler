@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+    <title>Resumen de Balance | Control Familiar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/listado.css">
+    <link rel="manifest" href="../js/manifest.json">
+    <link rel="apple-touch-icon" sizes="180x180" href="../js/icon-192.png">
+</head>
+<body>
+    <main class="contenedor amplio">
+        <header class="encabezado">
+            <div class="logo">CF</div>
+            <div>
+                <div class="nombre-app" id="nombre-familia-titulo">Control Familiar</div>
+                <div class="subtitulo-app">Resumen de Movimientos</div>
+            </div>
+        </header>
+
+        <section class="tarjetas-resumen">
+            <div class="tarjeta verde">
+                <span class="etiqueta-tarjeta">Ingresos Totales</span>
+                <span class="monto-tarjeta" id="total-ingresos">$0,00</span>
+            </div>
+            <div class="tarjeta roja">
+                <span class="etiqueta-tarjeta">Gastos Totales</span>
+                <span class="monto-tarjeta" id="total-gastos">$0,00</span>
+            </div>
+            <div class="tarjeta azul">
+                <span class="etiqueta-tarjeta">Balance Neto</span>
+                <span class="monto-tarjeta" id="balance-total">$0,00</span>
+            </div>
+        </section>
+
+        <section class="seccion-acciones">
+            <div class="panel-filtros">
+                <input type="text" id="busqueda" placeholder="Buscar concepto o integrante..." class="input-busqueda">
+                
+                <select id="filtro-familiar" class="select-filtro">
+                    <option value="">Todos los integrantes</option>
+                </select>
+
+                <select id="filtro-categoria" class="select-filtro">
+                    <option value="">Todas las categorías</option>
+                </select>
+
+                <select id="filtro-tipo" class="select-filtro">
+                    <option value="">Todos los tipos</option>
+                    <option value="ingreso">Solo Ingresos</option>
+                    <option value="gasto">Solo Gastos</option>
+                </select>
+
+                <button type="button" id="btn-limpiar-filtros" class="boton-secundario btn-peque">Limpiar Filtros</button>
+            </div>
+
+            <div class="botones-principales">
+                <button type="button" id="btn-exportar" class="boton-secundario">Exportar CSV</button>
+                <a href="formulario.html" class="boton">+ Cargar Movimiento</a>
+            </div>
+        </section>
+
+        <section class="tabla-contenedor">
+            <table class="tabla-movimientos">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Concepto / Categoría</th>
+                        <th>Integrante</th>
+                        <th>Monto</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-gastos">
+                    <!-- Filas dinámicas -->
+                </tbody>
+            </table>
+        </section>
+
+        <div class="acciones-inferiores">
+            <a href="configuracion.html" class="enlace-secundario">Configurar Familia</a>
+            <a href="../index.html" class="enlace-secundario">Inicio</a>
+        </div>
+
+        <p class="pie">
+            Tus datos se guardan en este dispositivo.
+        </p>
+    </main>
+
+    <script src="../js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('../js/sw.js');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+    <title>Control Familiar | Organizá tus finanzas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="manifest" href="js/manifest.json">
+    <link rel="apple-touch-icon" sizes="180x180" href="js/icon-192.png">
+</head>
+<body>
+    <main class="contenedor">
+        <header class="encabezado">
+            <div class="logo">CF</div>
+            <div>
+                <div class="nombre-app">Control Familiar</div>
+                <div class="subtitulo-app">Gestión clara de finanzas en el hogar</div>
+            </div>
+        </header>
+
+        <section class="contenido">
+            <p class="etiqueta">Bienvenido</p>
+            <h1>Organizá los gastos de tu hogar en equipo</h1>
+            <p class="descripcion">
+                Una herramienta simple, rápida y segura para llevar el registro de ingresos y gastos de cada integrante de tu familia.
+            </p>
+
+            <div class="acciones-flujo">
+                <a href="html/configuracion.html" class="boton">
+                    Empezar / Configurar Familia
+                </a>
+                <a href="html/listado.html" class="boton-secundario">
+                    Ver Balance y Movimientos
+                </a>
+            </div>
+        </section>
+
+        <p class="pie">
+            Tus datos se guardan 100% de forma local en tu dispositivo.
+        </p>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('js/sw.js');
+        }
+    </script>
+</body>
+</html>

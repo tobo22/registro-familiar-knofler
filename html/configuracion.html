@@ -1,27 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="manifest" href="../js/manifest.json">
-    <meta name="theme-color" content="#f4f5ef">
-
     <title>Configurar familia | Control Familiar</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="../css/configuracion.css">
+    <link rel="manifest" href="../js/manifest.json">
 </head>
-
 <body>
-
     <main class="contenedor">
-
         <header class="encabezado">
-            <div class="logo">⌂</div>
+            <div class="logo">CF</div>
             <div>
                 <div class="nombre-app">Control Familiar</div>
                 <div class="subtitulo-app">Organizá tus finanzas</div>
@@ -29,79 +21,84 @@
         </header>
 
         <div class="progreso">
-            <span></span>
+            <span class="activo"></span>
             <span></span>
             <span></span>
         </div>
 
         <section class="contenido">
-
-            <p class="etiqueta">Configuración inicial · 01</p>
-
-            <h1>¡Empecemos con tu familia!</h1>
-
+            <p class="etiqueta">Configuración inicial · Paso 1</p>
+            <h1>Empecemos con tu familia</h1>
             <p class="descripcion">
-                Primero necesitamos conocer un poco sobre tu hogar.
-                Completá estos datos para comenzar a organizar
-                los gastos de todos.
+                Completá los datos iniciales de tu hogar para comenzar a registrar los gastos de todos.
             </p>
 
-            <form id="formulario">
-
+            <form id="form-configuracion" novalidate>
                 <div class="grupo">
-                    <label for="familia">¿Cómo se llama tu familia?</label>
-
-                    <input
-                        type="text"
-                        id="familia"
-                        placeholder="Ej. Familia García"
-                        maxlength="40"
+                    <label for="familia">¿Cómo se llama tu familia? *</label>
+                    <input 
+                        type="text" 
+                        id="familia" 
+                        placeholder="Ej. Familia García" 
+                        minlength="2" 
+                        maxlength="40" 
                         required
                     >
-
-                    <p class="ayuda">
-                        Podés usar un apellido o el nombre que prefieras.
-                    </p>
+                    <p class="ayuda">Podés usar un apellido o el nombre que prefieras (mínimo 2 caracteres).</p>
                 </div>
 
                 <hr class="separador">
 
                 <div class="titulo-integrantes">
-                    <h2>Integrantes</h2>
+                    <h2>Integrantes *</h2>
                     <span class="contador" id="contador">0 personas</span>
                 </div>
 
                 <p class="texto-integrantes">
-                    Agregá a las personas que van a participar
-                    en el control de gastos.
+                    Agregá a las personas que van a participar en el control de gastos (mínimo 1 integrante).
                 </p>
 
                 <div class="lista" id="lista"></div>
 
-                <button type="button" class="agregar" id="agregar">
-                    + Agregar integrante
-                </button>
+                <div class="grupo-agregar">
+                    <input 
+                        type="text" 
+                        id="nombre-integrante" 
+                        placeholder="Nombre del integrante (ej. Ana)" 
+                        minlength="2" 
+                        maxlength="40"
+                    >
+                    <button type="button" class="agregar" id="agregar">
+                        + Agregar integrante
+                    </button>
+                </div>
 
-                <p class="error" id="error"></p>
+                <p class="error" id="error" aria-live="polite"></p>
+                <p class="exito" id="exito" aria-live="polite"></p>
 
-                <button type="submit" class="boton">
-                    Guardar y continuar →
-                </button>
-
+                <div class="acciones-flujo">
+                    <a href="../index.html" class="boton-secundario">Inicio</a>
+                    <button type="submit" class="boton" id="btn-guardar-config">
+                        Guardar y continuar →
+                    </button>
+                </div>
             </form>
-
         </section>
 
         <p class="pie">
             Tus datos se guardan en este dispositivo.
         </p>
-
     </main>
+
+    <script src="../js/app.js"></script>
     <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('../js/sw.js');
-}
-</script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('../js/sw.js');
+        }
+    </script>
+</body>
+</html>
+
 <script src="../js/app.js"></script>
 
 </body>
